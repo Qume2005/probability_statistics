@@ -83,11 +83,25 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, shallowRef, defineAsyncComponent } from "vue";
+import { ref, computed, shallowRef, defineAsyncComponent, onMounted } from "vue";
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Title,
+  Tooltip,
+  Legend,
+  Filler,
+} from "chart.js";
 
-// 延迟加载图表组件
+// 注册 Chart.js 组件
+ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler);
+
+// 延迟加载 vue-chartjs 组件
 const Line = defineAsyncComponent(() =>
-  import("./ChartWrapper.vue").then((m) => m.LineChart)
+  import("vue-chartjs").then((m) => m.Line)
 );
 
 const ClientOnly = defineAsyncComponent(() => import("./ClientOnly.vue"));

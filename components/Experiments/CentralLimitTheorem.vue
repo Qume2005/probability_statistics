@@ -97,9 +97,22 @@
 
 <script setup lang="ts">
 import { ref, computed, defineAsyncComponent } from "vue";
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend,
+} from "chart.js";
 
+// 注册 Chart.js 组件
+ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
+
+// 延迟加载 vue-chartjs 组件
 const Bar = defineAsyncComponent(() =>
-  import("./ChartWrapper.vue").then((m) => m.BarChart)
+  import("vue-chartjs").then((m) => m.Bar)
 );
 
 const ClientOnly = defineAsyncComponent(() => import("./ClientOnly.vue"));
