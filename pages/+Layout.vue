@@ -4,19 +4,23 @@
   <div class="layout">
     <Sidebar>
       <Logo />
-      <Link href="/"> Welcome </Link>
-      <Link href="/todo"> Todo </Link>
-      <Link href="/star-wars"> Data Fetching </Link>
+      <Link href="/">首页</Link>
+      <Link href="/terms">术语</Link>
+      <Link href="/theorems">定理</Link>
+      <Link href="/exercises">习题</Link>
+      <Link href="/experiments">实验</Link>
     </Sidebar>
     <Content><slot /></Content>
   </div>
 </template>
 
 <script lang="ts" setup>
-import Content from "../components/Content.vue";
-import Link from "../components/Link.vue";
-import Logo from "../components/Logo.vue";
-import Sidebar from "../components/Sidebar.vue";
+import "../styles/main.css";
+import "../styles/katex.css";
+import Content from "../components/Common/Content.vue";
+import Link from "../components/Common/Link.vue";
+import Logo from "../components/Common/Logo.vue";
+import Sidebar from "../components/Layout/Sidebar.vue";
 </script>
 
 <style>
@@ -35,7 +39,7 @@ a {
 <style scoped>
 .layout {
   display: flex;
-  max-width: 900px;
+  max-width: 1200px;
   margin: auto;
 }
 .content {

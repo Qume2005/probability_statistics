@@ -6,8 +6,8 @@ import vikeVue from "vike-vue/config";
 
 export default {
   // https://vike.dev/head-tags
-  title: "My Vike App",
-  description: "Demo showcasing Vike",
+  title: "概率论与数理统计",
+  description: "交互式概率论与数理统计学习平台",
 
   extends: [vikeVue],
 } as Config;
